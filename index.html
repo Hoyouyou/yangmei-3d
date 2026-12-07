@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14382e">
+  <meta name="description" content="從楊梅高中校門出發，探索楊梅後站、梅岡小徑與幼獅工業區的 3D 通學環境。">
+  <title>楊梅通學地形誌｜楊梅高中周邊 3D 交通地圖</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./vendor/three.min.js"></script>
+  <script defer src="./js/geodata.js"></script>
+  <script defer src="./js/imagery.js"></script>
+  <script defer src="./js/scene.js"></script>
+  <script defer src="./js/lessons.js"></script>
+  <script defer src="./js/app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-brand" viewBox="0 0 28 28"><path d="M3 20 9.5 8l4 7.2L17.5 5 25 20M4 24l5-3.5 5 2.3 5-3.2 5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5Zm6-2v16m6-14v16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 16l5-5 4 4 2-2 5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="15" cy="8" r="1.5" fill="currentColor"/></symbol>
+    <symbol id="i-frame" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><path d="M12 2v4m0 12v4M2 12h4m12 0h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2" fill="currentColor"/></symbol>
+    <symbol id="i-audio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 0a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z" fill="currentColor"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 9c0 5-7 12-7 12S5 14 5 9a7 7 0 1 1 14 0Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="9" r="2" fill="currentColor"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4m0 1c5-4 8 4 14 0v10c-6 4-9-4-14 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><path d="M6 7v10a3 3 0 0 0 3 3h6a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="6" cy="5" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  </svg>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="楊梅通學地形誌，回到頁首">
+      <span class="brand-icon"><svg><use href="#i-brand"/></svg></span>
+      <span>楊梅通學地形誌<small>YANGMEI FIELD MAP</small></span>
+    </a>
+    <nav aria-label="主選單">
+      <a href="#explore">地圖探索</a>
+      <a href="#lesson">通學教室</a>
+    </nav>
+    <button id="install" type="button" class="install"><svg><use href="#i-download"/></svg> 安裝 / 離線</button>
+  </header>
+  <main id="top">
+    <section class="page-intro" aria-labelledby="title">
+      <div class="intro-copy">
+        <p class="eyebrow"><span></span> 桃園市楊梅區 · 交通安全教學</p>
+        <h1 id="title">楊梅高中 <em>3D</em> 通學地圖</h1>
+        <p class="lede">從校門口出發，沿著金德路、梅高路與高獅路，讀懂後站到幼獅工業區的通學環境。</p>
+      </div>
+      <button id="start-tour" class="primary tour-start" type="button"><svg><use href="#i-play"/></svg> 播放通學導覽</button>
+    </section>
+
+    <section class="atlas" id="explore" aria-label="互動通學地圖與地標">
+      <div class="map-card">
+        <div class="map-toolbar">
+          <div class="layers" role="group" aria-label="地圖底圖">
+            <button id="model-layer" type="button" aria-pressed="true"><svg><use href="#i-map"/></svg> 3D 地圖</button>
+            <button id="aerial-layer" type="button" aria-pressed="false"><svg><use href="#i-image"/></svg> 空拍底圖</button>
+          </div>
+          <div class="toolbar-actions" role="group" aria-label="地圖工具">
+            <button id="sound" type="button" class="icon-button" aria-pressed="false" title="音訊關閉"><svg><use href="#i-audio"/></svg><span class="sr-only">音訊</span></button>
+            <button id="home-view" type="button"><svg><use href="#i-target"/></svg><span>正門</span></button>
+            <button id="overview" type="button" class="overview"><svg><use href="#i-frame"/></svg><span>回到全景</span></button>
+          </div>
+        </div>
+        <div class="map-stage">
+          <div id="map" class="map" aria-label="楊梅高中與通學路網。可用方向鍵旋轉 3D 地圖，或使用旁邊的地標與縮放按鈕。" tabindex="0">
+            <div class="map-loading" id="map-loading">正在建立楊梅 3D 場景…</div>
+          </div>
+          <div class="map-caption"><span class="map-live-dot"></span><span id="map-state" aria-live="polite">校門近景</span></div>
+          <div class="map-controls">
+            <div id="compass" class="compass" aria-label="北方指示"><b>北</b><span></span></div>
+            <div class="zoom-controls"><button id="zoom-in" type="button" aria-label="放大地圖">+</button><button id="zoom-out" type="button" aria-label="縮小地圖">−</button></div>
+          </div>
+          <div class="map-legend"><span><i class="line-main"></i>主要道路</span><span><i class="line-walk"></i>步行路線</span><span><i class="dot-school"></i>校園出入口</span></div>
+          <span class="base-attribution" id="base-attribution">© OpenStreetMap 貢獻者</span>
+          <div class="layer-message" id="layer-message" hidden role="status"></div>
+        </div>
+        <div class="film-dock" id="film-dock" hidden>
+          <div class="dock-buttons">
+            <strong id="dock-title"></strong>
+            <button type="button" id="dock-prev" class="outline-button">上一幕</button>
+            <button type="button" id="dock-play" class="primary">暫停</button>
+            <button type="button" id="dock-next" class="outline-button">下一幕</button>
+            <button type="button" id="dock-close" class="outline-button">關閉</button>
+          </div>
+          <p id="dock-caption" aria-live="polite"></p>
+        </div>
+        <div class="map-footer"><span class="gesture-desktop">拖曳旋轉 · 滾輪縮放 · 右鍵拖曳平移</span><span class="gesture-touch">單指旋轉 · 雙指縮放和平移</span><button id="labels" type="button" aria-pressed="true">地標顯示</button></div>
+      </div>
+      <aside class="sidebar" aria-label="通學景點與路線">
+        <div class="tabs" id="panel-tabs" role="tablist" aria-label="資料面板">
+          <button type="button" id="tab-places" role="tab" aria-selected="true" aria-controls="panel-places">地標</button>
+          <button type="button" id="tab-routes" role="tab" aria-selected="false" aria-controls="panel-routes" tabindex="-1">路線</button>
+          <button type="button" id="tab-media" role="tab" aria-selected="false" aria-controls="panel-media" tabindex="-1">實景</button>
+        </div>
+        <div class="tab-panel" id="panel-places" role="tabpanel" aria-labelledby="tab-places">
+          <div class="place-card">
+            <span class="place-tag" id="place-tag">校園出入口</span>
+            <h2 id="place-title">楊梅高中正門</h2>
+            <p id="place-description">高獅路 5 號。從校門外觀察行人、接送車與轉彎車輛如何共用入口。</p>
+            <button class="outline-button" id="place-media" type="button"><svg><use href="#i-image"/></svg> 查看這裡的實景</button>
+          </div>
+          <div class="place-groups" id="places-list" aria-label="選擇地標"></div>
+        </div>
+        <div class="tab-panel" id="panel-routes" role="tabpanel" aria-labelledby="tab-routes" hidden>
+          <h2>通學與生活路線</h2>
+          <p class="panel-note">點選路線可從全景比較走向，並跳到沿途停靠點。</p>
+          <div id="route-list" class="route-list"></div>
+          <div id="route-detail" class="route-detail" hidden></div>
+          <button class="outline-button" id="clear-route" type="button" hidden>清除路線</button>
+        </div>
+        <div class="tab-panel" id="panel-media" role="tabpanel" aria-labelledby="tab-media" hidden>
+          <h2 id="media-place">楊梅高中正門</h2>
+          <div id="media-preview" class="media-preview" hidden></div>
+          <div class="media-links" id="media-links"></div>
+          <p class="panel-note" id="media-note">空拍、街景與校方影像依來源當時的拍攝狀況顯示。</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="classroom" id="lesson" aria-labelledby="lesson-title">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span></span> 通學教室</p><h2 id="lesson-title">沿路看見交通風險</h2></div>
+        <a class="jump-map" href="#explore">回到地圖</a>
+      </div>
+      <div class="learning-grid">
+        <article class="learning-card film" aria-labelledby="film-title">
+          <div class="film-heading"><div><h3 id="film-title">通學電影導覽</h3><p>鏡頭隨路線移動，字幕提示你觀察路口。</p></div><span id="film-counter" class="count"></span></div>
+          <div id="chapter-list" class="chapters" aria-label="導覽段落"></div>
+          <div class="player">
+            <button id="prev-chapter" type="button" class="outline-button" aria-label="上一幕">上一幕</button>
+            <button id="play-film" type="button" class="primary"><svg><use href="#i-play"/></svg><span>播放</span></button>
+            <button id="next-chapter" type="button" class="outline-button" aria-label="下一幕">下一幕</button>
+          </div>
+          <progress id="film-progress" value="0" max="100" aria-label="本幕播放進度"></progress>
+          <p id="film-caption" class="film-caption" aria-live="polite"></p>
+        </article>
+        <article class="learning-card lab" aria-labelledby="lab-title">
+          <div class="film-heading"><div><h3 id="lab-title">路口安全練習</h3><p>操作場景，再選擇你會採取的行動。</p></div><span id="score" class="count">0 / 3</span></div>
+          <div class="lab-actions" aria-label="場景操作">
+            <button id="student" class="outline-button" type="button">學生</button>
+            <button id="car" class="outline-button" type="button">車輛</button>
+            <button id="signal" class="outline-button" type="button">號誌</button>
+            <button id="traffic" class="outline-button" type="button" aria-pressed="true">暫停車流</button>
+          </div>
+          <div class="sim-status" aria-live="polite">
+            <span>練習號誌 <b id="lab-signal">行人等候</b></span><span>車流 <b id="lab-traffic">運行</b></span>
+          </div>
+          <p class="sim-hint" id="sim-hint">場景中的號誌、車輛與人物為操作練習。</p>
+          <div id="quiz"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <span>楊梅通學地形誌 · 教學用 3D 地圖</span>
+    <div><button id="open-sources" type="button">資料來源與圖例</button><button id="install-footer" type="button">安裝與離線</button></div>
+  </footer>
+
+  <dialog id="help-dialog"><form method="dialog">
+    <div class="dialog-title"><h2 id="dialog-heading">安裝與離線</h2><button class="icon-button" aria-label="關閉視窗">×</button></div>
+    <div id="dialog-content"></div>
+    <button id="pwa-prompt" class="primary" type="button" hidden>安裝地圖</button>
+    <button class="outline-button">關閉</button>
+  </form></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

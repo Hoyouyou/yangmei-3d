@@ -1,0 +1,17 @@
+{
+  "name": "楊梅通學地形誌｜楊梅高中周邊 3D 交通地圖",
+  "short_name": "楊梅通學地形誌",
+  "description": "從楊梅高中正門出發，探索梅岡小徑、楊梅後站和桃園幼獅產業園區的通學路網。",
+  "lang": "zh-Hant-TW",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#14382e",
+  "background_color": "#f4f5ee",
+  "categories": ["education", "navigation"],
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
