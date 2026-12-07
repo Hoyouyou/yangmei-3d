@@ -24,6 +24,8 @@
 3. 首次在線開啟後，從「安裝 / 離線」可查看快取是否備妥。Android 的 Chrome 可按選單安裝，iOS 的 Safari 可按「分享」加入主畫面，桌面 Chrome／Edge 可用網址列或瀏覽器選單。
 4. 安裝後，模型、路線、教學、練習、音效和旁白可離線使用。國土測繪中心空拍、Google 地圖／街景與校方原站相片需連線。部分校門及小徑附近的街景會定位至最近有覆蓋的道路。
 
+已在 Windows Chrome 桌面及 390 × 844 手機觸控模擬驗證旋轉、縮放及全景。另以專案子路徑驗證 PWA 安裝條件、Service Worker 範圍、關閉伺服器後重開地圖及讀取離線旁白。實體手機的安裝步驟待課堂裝置驗證。
+
 ## GitHub Pages 部署
 
 上傳 ZIP 解壓後的檔案到儲存庫根目錄，保留 `.nojekyll` 和目錄結構。前往 **Settings → Pages**，選 **Deploy from a branch → main → / (root)**，儲存後等待 Pages 建置。站內使用相對資產 URL，Service Worker 的範圍及快取名稱依部署子路徑區隔。更新主要資產時，同步增加 `sw.js` 的快取版本。

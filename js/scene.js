@@ -53,7 +53,7 @@
     renderer.outputEncoding = T.sRGBEncoding;
     const world = new T.Scene();
     world.background = new T.Color("#c4d9d0");
-    world.fog = new T.Fog("#c4d9d0", 3200, 11000);
+    world.fog = new T.Fog("#c4d9d0", 4950, 16000);
     const camera = new T.PerspectiveCamera(46, 1, 0.7, 12000);
     const light = new T.HemisphereLight("#fff5d9", "#75857c", 1.38);
     const sun = new T.DirectionalLight("#ffedcf", 1.6);
@@ -959,7 +959,7 @@
       return distance * clamp(Math.sqrt(1.29 / (mapWidth / mapHeight)), 0.88, 1.62);
     }
     const view = {
-      front: { bearing: -0.81, elevation: 0.73, distance: 278, offsetX: 7, offsetZ: -53 },
+      front: { bearing: -0.81, elevation: 0.73, distance: 332, offsetX: -8, offsetZ: -105 },
       station: { bearing: -0.59, elevation: 0.72, distance: 385 },
       westGate: { bearing: -1.02, elevation: 0.65, distance: 175, offsetX: 20 },
       northGate: { bearing: -2.95, elevation: 0.71, distance: 193, offsetZ: 24 },
@@ -988,7 +988,8 @@
       desired.center.copy(landmark(tx, tz, 2));
       desired.bearing = selectedView.bearing;
       desired.elevation = selectedView.elevation;
-      desired.distance = fitSystem(selectedView.distance);
+      const portraitPadding = id === "front" ? clamp(1.12 / camera.aspect, 1, 1.48) : 1;
+      desired.distance = fitSystem(selectedView.distance) * portraitPadding;
       if (immediate || reducedMotion) copyDesired();
     }
 

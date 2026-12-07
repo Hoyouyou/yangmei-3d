@@ -2,7 +2,7 @@
 
 const scope = new URL(self.registration.scope);
 const cachePrefix = `yangmei-field-map:${scope.pathname}:`;
-const cacheName = `${cachePrefix}v1`;
+const cacheName = `${cachePrefix}v2`;
 const home = new URL('./index.html', scope);
 const assets = [
   './index.html',

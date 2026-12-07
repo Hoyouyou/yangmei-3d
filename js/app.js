@@ -113,7 +113,9 @@
         const image = document.createElement('img');
         image.src = campus.mapImage;
         image.alt = campus.mapAlt;
-        image.loading = 'lazy';
+        image.width = 1200;
+        image.height = 1200;
+        image.decoding = 'async';
         const caption = document.createElement('p');
         caption.textContent = campus.source + ' · 官方校園安全圖';
         const imageLink = link('', campus.map);
@@ -124,9 +126,23 @@
         $('media-preview').append(imageLink, caption);
         $('media-preview').hidden = false;
       }
+      appendMedia('楊梅高中官方校園配置圖', campus.map);
       appendMedia('楊梅高中校景相簿', campus.album);
       appendMedia('校方正門實照', campus.front);
-      appendMedia('校園 360° 空拍（2021）', campus.panorama);
+      const panoramaControl = button('在此觀看校園 360° 空拍（2021）', () => {
+        if (!navigator.onLine) {
+          toast('校園 360° 空拍需連線。');
+          return;
+        }
+        const frame = document.createElement('iframe');
+        frame.className = 'campus-panorama';
+        frame.title = '楊梅高中 2021 年航拍全景';
+        frame.src = campus.panorama;
+        frame.allowFullscreen = true;
+        const outside = link('在新分頁開啟 360° 空拍', campus.panorama, 'media-link');
+        panoramaControl.replaceWith(frame, outside);
+      }, 'outline-button media-link');
+      $('media-links').append(panoramaControl);
       appendMedia('校園空拍影片及照片（2021）', campus.droneArticle);
     }
     if (selected === 'station') appendMedia('臺鐵後站實照', imagery.station);
@@ -636,6 +652,9 @@
         onReady() { $('map-loading').hidden = true; },
         onError() {
           scene = null;
+          $('map').querySelector('.ym-map-canvas')?.remove();
+          $('map').querySelector('.ym-map-pins')?.remove();
+          for (const id of ['zoom-in', 'zoom-out']) $(id).disabled = true;
           drawFallback();
           $('map-state').textContent = '2D 備用路網';
         }

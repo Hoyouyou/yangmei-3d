@@ -112,9 +112,10 @@ h1 em { color: #4e7855; font-style: normal; }
 .route-detail p { margin-top: 0; line-height: 1.55; font-size: .91rem; }
 .route-stops { display: flex; flex-wrap: wrap; gap: 5px; }
 .media-preview { margin-bottom: 10px; }
-.media-preview img { display: block; width: 100%; border-radius: 8px; border: 1px solid var(--line); }
+.media-preview img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
 .media-preview p { color: var(--muted); font-size: .76rem; margin: 4px 0 0; }
 .media-links + .panel-note { margin-top: 12px; }
+.campus-panorama { width: 100%; height: 245px; border: 1px solid var(--line); border-radius: 8px; }
 .classroom { padding: 37px 0 28px; scroll-margin-top: 12px; }
 .section-heading, .film-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .section-heading { margin-bottom: 14px; }
